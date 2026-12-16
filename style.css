@@ -67,5 +67,5 @@
 .video-placeholder>span{font-family:Georgia,serif;font-size:48px;color:#8b6580;margin-bottom:16px}
 .video-placeholder p{font-family:'Caveat','Segoe Print','Bradley Hand',cursive;font-size:28px;line-height:1.2;margin:0}
 .video-placeholder .video-coming-soon{font-family:Arial,Helvetica,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-top:16px}
-.video-chapter .signoff{margin-top:20px}
+.video-chapter .signoff{display:table;margin:20px auto 0;padding:4px 14px;border-radius:14px;background:#fffaf0a6;text-shadow:none}
 @media(max-height:700px){.video-chapter{padding:32px 24px 74px;min-height:100svh}.video-chapter .eyebrow{font-size:9px;margin-bottom:10px}.video-chapter .writing{font-size:36px;line-height:1.15}.video-frame{height:clamp(170px,32svh,240px)}.video-chapter .signoff{font-size:38px;line-height:1.15;margin-top:14px}.video-tabs button{padding:8px 12px;font-size:11px}#video{margin-top:16px}.video-placeholder p{font-size:24px}.video-placeholder>span{font-size:32px;margin-bottom:8px}.video-placeholder .video-coming-soon{font-size:9px;margin-top:10px}}
