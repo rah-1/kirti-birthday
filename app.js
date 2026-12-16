@@ -1,7 +1,7 @@
 'use strict';
 // Add the chosen YouTube URL here before sharing the surprise.
 const YOUTUBE_URL = '';
-const ANSWER = 'ILOVEYOU';
+const ANSWER = 'BIRTHDAY';
 const board = document.querySelector('#board');
 const keyboard = document.querySelector('#keyboard');
 document.querySelector('#play').onclick = () => {
