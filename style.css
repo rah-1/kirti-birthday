@@ -51,7 +51,8 @@
 
 /* Portrait films share a swipeable gallery, with room for future surprises. */
 .video-chapter{padding:52px 24px 100px}
-.video-chapter .message{margin-top:0}
+.video-chapter .message{margin-top:0;text-shadow:0 1px 3px #fffaf080}
+.video-chapter .message::before{inset:0 12%;background:radial-gradient(ellipse,#fffaf052 0%,#fffaf026 48%,transparent 72%);filter:blur(6px)}
 #video{display:block;width:100%;max-width:560px;aspect-ratio:auto;margin:18px auto 0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
 .video-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .video-tabs button{border:1px solid #59445b55;border-radius:20px;padding:9px 15px;font-size:12px;background:#fffaf0e6;color:#44334b}
