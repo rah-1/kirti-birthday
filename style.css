@@ -14,24 +14,25 @@
 .meadow{position:absolute;bottom:0;left:0;width:100%;height:48%;overflow:visible}
 .flower-bed{transform-origin:50% 100%;animation:meadow-breeze 7s ease-in-out infinite;animation-play-state:paused}
 .chapter.active .flower-bed{animation-play-state:running}
-.message{position:relative;max-width:850px;margin-top:-15svh;text-shadow:0 1px 20px var(--sky)}
-.writing{font-size:clamp(44px,7.5vw,82px);line-height:1.22;color:#344d3a}
-.date,.eyebrow{color:#64765b;font-size:11px;letter-spacing:3px;margin-bottom:30px}
-.scroll-note{color:#52664c;margin-top:38px;font-size:12px;letter-spacing:.5px;display:inline-block;padding:8px 14px;border-radius:20px;background:color-mix(in srgb,var(--sky) 85%,transparent)}
-.afterword,.signoff{color:#5c6e51;font-size:16px;margin-top:24px}
+.message{position:relative;max-width:850px;margin-top:-15svh;text-shadow:0 1px 2px #fffaf0,0 0 12px #fffaf0b3}
+.message::before{content:'';position:absolute;inset:-45px -20px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse,#fffaf0ed 20%,#fffaf0c9 60%,#fffaf000 76%);filter:blur(10px)}
+.writing{font-size:clamp(44px,7.5vw,82px);line-height:1.22;color:#30213d}
+.date,.eyebrow{color:#59445b;font-size:11px;letter-spacing:3px;margin-bottom:30px}
+.scroll-note{color:#44334b;margin-top:38px;font-size:12px;letter-spacing:.5px;display:inline-block;padding:8px 14px;border-radius:20px;background:color-mix(in srgb,var(--sky) 85%,transparent)}
+.afterword,.signoff{color:#44334b;font-size:16px;margin-top:24px}
 .story-progress{height:3px;background:#344d3a12}
 .story-progress span{background:#658260}
 .garden-footer{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:5vw;right:5vw;display:flex;align-items:center;justify-content:space-between;color:#fff9e7;text-shadow:0 1px 7px #2e4c33;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;z-index:1}
-.garden-footer>span{background:#385d3ccc;border-radius:20px;padding:9px 14px;text-shadow:none}
-.garden-footer button{width:44px;height:44px;border:1px solid #fff9e77a;border-radius:50%;background:#385d3ccc;color:#fff9e7;font-size:23px;transition:background .2s}
+.garden-footer>span{background:#294b32f2;border-radius:20px;padding:9px 14px;text-shadow:none}
+.garden-footer button{width:44px;height:44px;border:1px solid #fff9e77a;border-radius:50%;background:#294b32f2;color:#fff9e7;font-size:23px;transition:background .2s}
 .garden-footer button:hover{background:#385d3c99}
 .garden-footer button:focus-visible{outline:2px solid #fff9e7;outline-offset:4px}
 .garden-heart{font-family:Georgia,serif;font-size:32px}
 .video-chapter .message{max-width:650px;margin-top:-5svh}
 .video-chapter .writing{font-size:clamp(42px,6vw,64px)}
-#video{background:#fffaf0d9;color:#64765b;border:1px solid #8b9a7466;border-radius:8px;box-shadow:0 12px 35px #344d3a12;overflow:hidden;margin-top:25px;width:min(100%,560px)}
+#video{background:#fffaf0f2;color:#44334b;border:1px solid #8b9a7466;border-radius:8px;box-shadow:0 12px 35px #344d3a12;overflow:hidden;margin-top:25px;width:min(100%,560px)}
 .video-chapter .eyebrow{margin-bottom:18px}
-.video-chapter .signoff{color:#344d3a}
+.video-chapter .signoff{font-family:'Caveat','Segoe Print','Bradley Hand',cursive;font-size:clamp(38px,5vw,58px);font-weight:500;line-height:1.25;color:#30213d;margin-bottom:0}
 @keyframes meadow-breeze{0%,100%{transform:skewX(-.6deg)}50%{transform:skewX(.6deg)}}
 @media(max-width:600px){.chapter{padding:75px 24px 110px}.message{margin-top:-17svh}.writing{font-size:clamp(39px,9.8vw,58px)}.meadow{height:44%}.meadow-sun{top:9%;right:12%;width:70px}.date,.eyebrow{font-size:9px;letter-spacing:2.4px;margin-bottom:24px}.garden-footer{left:24px;right:24px;font-size:8px;letter-spacing:1.2px}.video-chapter .message{margin-top:-10svh}.video-chapter .writing{font-size:42px}#video{font-size:12px}.cloud-one{width:120px}}
 @media(max-height:600px){.chapter{min-height:100svh;padding:45px 28px 85px}.writing{font-size:clamp(34px,6vw,55px)}.date,.eyebrow{margin-bottom:14px}.scroll-note{margin-top:20px}.video-chapter{min-height:max(100svh,560px)}.video-chapter .message{margin-top:0}#video{max-width:400px}.garden-footer{bottom:14px}}
