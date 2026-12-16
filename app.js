@@ -1,6 +1,9 @@
 'use strict';
-// Add the chosen YouTube URL here before sharing the surprise.
-const YOUTUBE_URL = '';
+// Fill the next src when the second video is ready; add an entry for a third.
+const BIRTHDAY_VIDEOS = [
+  { title: 'Our story', src: 'videos/our-story.mp4' },
+  { title: 'Another little surprise', src: null }
+];
 const ANSWER = 'BIRTHDAY';
 const board = document.querySelector('#board');
 const keyboard = document.querySelector('#keyboard');
@@ -53,6 +56,73 @@ const chapters=[...document.querySelectorAll('.chapter')];
 chapters.forEach(chapter=>{let index=0;const title=chapter.querySelector('.writing');const original=title.textContent;title.setAttribute('aria-label',original);[...title.childNodes].forEach(node=>{if(node.nodeType!==3)return;const fragment=document.createDocumentFragment();for(const char of node.textContent){if(char===' '){fragment.append(document.createTextNode(' '));continue;}const span=document.createElement('span');span.className='ink';span.textContent=char;span.setAttribute('aria-hidden','true');span.style.setProperty('--delay',`${index++*65+300}ms`);fragment.append(span);}node.replaceWith(fragment);});chapter.dataset.duration=index*65+500;});
 const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{const chapter=entry.target;chapter.classList.toggle('active',entry.isIntersecting);if(entry.isIntersecting){document.querySelector('.story-progress span').style.width=`${(chapters.indexOf(chapter)+1)/chapters.length*100}%`;if(!chapter.classList.contains('written')&&!chapter._timer)chapter._timer=setTimeout(()=>{chapter.classList.add('written');chapter._timer=null;},Number(chapter.dataset.duration));}else if(chapter._timer){clearTimeout(chapter._timer);chapter._timer=null;}});},{root:document.querySelector('#story'),threshold:.55});
 document.querySelector('#continue').onclick=()=>{document.querySelector('#game').hidden=true;const story=document.querySelector('#story');story.hidden=false;story.focus();chapters.forEach(chapter=>observer.observe(chapter));};
-function youtubeId(url){try{const u=new URL(url);if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];if(['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname))return u.searchParams.get('v')||u.pathname.split('/')[2];}catch{}return null;}
-const id=youtubeId(YOUTUBE_URL);if(id&&/^[\w-]{11}$/.test(id)){const iframe=document.createElement('iframe');iframe.src=`https://www.youtube-nocookie.com/embed/${id}?playsinline=1`;iframe.title='A birthday surprise for Kirti';iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';iframe.allowFullscreen=true;document.querySelector('#video').replaceChildren(iframe);}
+const videoGallery = document.querySelector('#video');
+const videoTabs = document.createElement('nav');
+videoTabs.className = 'video-tabs';
+videoTabs.setAttribute('aria-label', 'Birthday videos');
+const videoTrack = document.createElement('div');
+videoTrack.className = 'video-track';
+videoTrack.id = 'birthday-videos';
+videoTrack.tabIndex = 0;
+videoTrack.setAttribute('role', 'region');
+videoTrack.setAttribute('aria-label', 'Birthday videos. Swipe left or right for more.');
+BIRTHDAY_VIDEOS.forEach((item, index) => {
+  const slide = document.createElement('div');
+  slide.className = 'video-slide';
+  slide.setAttribute('role', 'group');
+  slide.setAttribute('aria-label', item.title + ', video ' + (index + 1) + ' of ' + BIRTHDAY_VIDEOS.length);
+  const frame = document.createElement('div');
+  frame.className = 'video-frame';
+  if (item.src) {
+    const player = document.createElement('video');
+    player.src = item.src;
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = 'metadata';
+    player.setAttribute('aria-label', item.title);
+    player.addEventListener('play', () => videoTrack.querySelectorAll('video').forEach(other => { if (other !== player) other.pause(); }));
+    const fallback = document.createElement('a');
+    fallback.href = item.src;
+    fallback.textContent = 'Open ' + item.title;
+    player.append(fallback);
+    frame.append(player);
+  } else {
+    frame.classList.add('video-placeholder');
+    const heart = document.createElement('span');
+    heart.textContent = '♡';
+    heart.setAttribute('aria-hidden', 'true');
+    const title = document.createElement('p');
+    title.textContent = item.title;
+    const note = document.createElement('p');
+    note.className = 'video-coming-soon';
+    note.textContent = 'Coming soon';
+    frame.append(heart, title, note);
+  }
+  slide.append(frame);
+  videoTrack.append(slide);
+  const button = document.createElement('button');
+  button.textContent = item.title;
+  button.setAttribute('aria-controls', videoTrack.id);
+  button.setAttribute('aria-pressed', String(index === 0));
+  button.onclick = () => videoTrack.scrollTo({ left: slide.offsetLeft - videoTrack.children[0].offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  videoTabs.append(button);
+});
+let activeVideo = 0;
+videoTrack.addEventListener('scroll', () => {
+  const nearest = Math.round(videoTrack.scrollLeft / (videoTrack.clientWidth + 24));
+  if (nearest === activeVideo) return;
+  activeVideo = nearest;
+  [...videoTabs.children].forEach((button, index) => button.setAttribute('aria-pressed', String(index === activeVideo)));
+  videoTrack.querySelectorAll('video').forEach(player => player.pause());
+}, { passive: true });
+videoTrack.addEventListener('keydown', event => {
+  if (event.target !== videoTrack || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  videoTabs.children[Math.max(0, Math.min(BIRTHDAY_VIDEOS.length - 1, activeVideo + (event.key === 'ArrowRight' ? 1 : -1)))].click();
+});
+videoGallery.replaceChildren(videoTabs, videoTrack);
+const playbackObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (!entry.isIntersecting) entry.target.pause();
+}), { root: document.querySelector('#story'), threshold: .25 });
+videoTrack.querySelectorAll('video').forEach(player => playbackObserver.observe(player));
 render();
