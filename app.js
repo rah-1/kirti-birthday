@@ -1,7 +1,7 @@
 'use strict';
 // Fill the next src when the second video is ready; add an entry for a third.
 const BIRTHDAY_VIDEOS = [
-  { title: 'Our story', src: 'videos/our-story.mp4' },
+  { title: 'Our story', youtube: 'xuE75ajbej4' },
   { title: 'Another little surprise', src: null }
 ];
 const ANSWER = 'BIRTHDAY';
@@ -66,6 +66,11 @@ videoTrack.id = 'birthday-videos';
 videoTrack.tabIndex = 0;
 videoTrack.setAttribute('role', 'region');
 videoTrack.setAttribute('aria-label', 'Birthday videos. Swipe left or right for more.');
+function pausePlayer(player) {
+  if (player.tagName === 'IFRAME') {
+    player.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), 'https://www.youtube-nocookie.com');
+  } else player.pause();
+}
 BIRTHDAY_VIDEOS.forEach((item, index) => {
   const slide = document.createElement('div');
   slide.className = 'video-slide';
@@ -73,14 +78,27 @@ BIRTHDAY_VIDEOS.forEach((item, index) => {
   slide.setAttribute('aria-label', item.title + ', video ' + (index + 1) + ' of ' + BIRTHDAY_VIDEOS.length);
   const frame = document.createElement('div');
   frame.className = 'video-frame';
-  if (item.src) {
+  if (item.youtube) {
+    frame.classList.add('youtube-frame');
+    const player = document.createElement('iframe');
+    const url = new URL('https://www.youtube-nocookie.com/embed/' + item.youtube);
+    url.search = new URLSearchParams({ playsinline: '1', rel: '0', enablejsapi: '1' });
+    if (location.protocol === 'https:' || location.protocol === 'http:') url.searchParams.set('origin', location.origin);
+    player.src = url.href;
+    player.title = item.title;
+    player.loading = 'lazy';
+    player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.append(player);
+  } else if (item.src) {
     const player = document.createElement('video');
     player.src = item.src;
     player.controls = true;
     player.playsInline = true;
     player.preload = 'metadata';
     player.setAttribute('aria-label', item.title);
-    player.addEventListener('play', () => videoTrack.querySelectorAll('video').forEach(other => { if (other !== player) other.pause(); }));
+    player.addEventListener('play', () => videoTrack.querySelectorAll('video, iframe').forEach(other => { if (other !== player) pausePlayer(other); }));
     const fallback = document.createElement('a');
     fallback.href = item.src;
     fallback.textContent = 'Open ' + item.title;
@@ -113,7 +131,7 @@ videoTrack.addEventListener('scroll', () => {
   if (nearest === activeVideo) return;
   activeVideo = nearest;
   [...videoTabs.children].forEach((button, index) => button.setAttribute('aria-pressed', String(index === activeVideo)));
-  videoTrack.querySelectorAll('video').forEach(player => player.pause());
+  videoTrack.querySelectorAll('video, iframe').forEach(pausePlayer);
 }, { passive: true });
 videoTrack.addEventListener('keydown', event => {
   if (event.target !== videoTrack || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -122,7 +140,7 @@ videoTrack.addEventListener('keydown', event => {
 });
 videoGallery.replaceChildren(videoTabs, videoTrack);
 const playbackObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-  if (!entry.isIntersecting) entry.target.pause();
+  if (!entry.isIntersecting) pausePlayer(entry.target);
 }), { root: document.querySelector('#story'), threshold: .25 });
-videoTrack.querySelectorAll('video').forEach(player => playbackObserver.observe(player));
+videoTrack.querySelectorAll('video, iframe').forEach(player => playbackObserver.observe(player));
 render();
